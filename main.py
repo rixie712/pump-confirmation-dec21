@@ -1,4 +1,4 @@
-"""Pump.fun 6H paper sprint bot, first draft after team review.
+"""Pump.fun 6H paper sprint bot, revised after team review.
 
 Strategy written for the Dec 21 sprint: do not snipe the create
 event. Wait until a fresh curve shows real follow-through (several
