@@ -1,11 +1,12 @@
-"""Pump.fun 6H paper sprint bot, revised after team review.
+"""Pump.fun 6H paper sprint bot, Astra-reviewed confirmation strategy.
 
-Strategy written for the Dec 21 sprint: do not snipe the create
-event. Wait until a fresh curve shows real follow-through (several
-trades and real quote reserves building), then take one small
-position. Exit into strength at roughly 1.8x cost, cut at roughly
-0.45x cost, and never let one coin eat the whole book. Paper only;
-the harness replays, nothing here touches real funds.
+Do not snipe the create event. Fresh-coin data is noisy, so wait
+until a new curve shows real follow-through: at least twenty trades
+and three quarters of a SOL in real quote reserves. Then take one
+small 0.04 SOL position per coin. Exit into strength at roughly
+1.8x cost, cut losers at roughly 0.45x cost, and never let one
+coin eat the whole book. Paper only; the harness replays chain
+data, nothing here touches real funds.
 """
 
 import os
@@ -18,9 +19,9 @@ import makefun_bot  # noqa: E402
 SOL = makefun_bot.LAMPORTS_PER_SOL
 STAKE = SOL // 25            # 0.04 SOL per coin
 MIN_CAP = SOL // 200         # skip dust-sized caps
-MIN_TRADES = 8               # follow-through, not just a create
-MIN_REAL_QUOTE = SOL // 2    # 0.5 SOL of real reserves before entry
-MAX_AGE_SLOTS = 4000         # only fresh curves
+MIN_TRADES = 20              # Astra: 8 trades is noise, wait for 20
+MIN_REAL_QUOTE = SOL * 3 // 4  # 0.75 SOL of real reserves before entry
+MAX_AGE_SLOTS = 6000         # fresh curves, with time to reach 20 trades
 TAKE_PROFIT_X100 = 180
 STOP_LOSS_X100 = 45
 SLIPPAGE_BPS = 3000
